@@ -61,6 +61,10 @@ function App() {
             wakeLockRef.current = null
         }
     }
+
+    useEffect(() => {
+        localStorage.setItem(sessions)
+    }, [sessions])
   
     useEffect(() => {
         async function aLittleAsyncFunction() {
@@ -191,6 +195,7 @@ function App() {
     function handleDelSession() {
         setTime([])
         localStorage.removeItem(currentSession)
+        setSessions(prev => prev.pop(currentSession))
     }
     
     lockScreen()
@@ -337,7 +342,8 @@ function App() {
                             />
                             <div style={{
                                 display: 'grid',
-                                gridTemplateColumns: '1fr 1fr'
+                                gridTemplateColumns: 'auto auto',
+                                width: '50px'
                             }}>
                                 <p style={{
                                     width: '20px',
