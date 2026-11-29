@@ -193,9 +193,20 @@ function App() {
     }
 
     function handleDelSession() {
-        setTime([])
-        localStorage.removeItem(currentSession)
-        
+        const deletedSession = currentSession
+        const remainingSessions = sessions.filter(session => session !== deletedSession)
+        const nextSessions = remainingSessions.length > 0 ? remainingSessions : ['My Times']
+        const nextSession = nextSessions[0]
+
+        localStorage.removeItem(deletedSession)
+        setSessions(nextSessions)
+
+        if (nextSession === deletedSession) {
+            setTime([])
+            setPb('-')
+        } else {
+            setCurrentSession(nextSession)
+        }
     }
     
     lockScreen()
