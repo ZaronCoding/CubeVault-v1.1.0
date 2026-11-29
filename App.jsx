@@ -354,7 +354,7 @@ function App() {
                             <div style={{
                                 display: 'grid',
                                 gridTemplateColumns: 'auto auto',
-                                width: '50px',
+                                minWidth: '50px',
                                 justifySelf: 'center'
                             }}>
                                 <p style={{
