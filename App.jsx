@@ -390,11 +390,11 @@ function App() {
                                 height: '20px',
                                 alignSelf: 'center',
                                 justifySelf: 'center',
-                                backgroundColor: '#BBBB00',
-                                border: 'solid 2px #888800',
+                                backgroundColor: '#CCCC00',
+                                border: 'solid 2px #999900',
                                 borderRadius: '5px',
                                 textAlign: 'center',
-                                boxShadow: '0 0 10px #888800',
+                                boxShadow: '0 0 10px #999900',
                                 margin: 0
                             }} onClick={() => setShowPopup(true)}>Reset</p>
                             <p style={{
