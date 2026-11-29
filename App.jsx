@@ -355,7 +355,8 @@ function App() {
                                 display: 'grid',
                                 gridTemplateColumns: 'auto auto',
                                 minWidth: '50px',
-                                justifySelf: 'center'
+                                justifySelf: 'center',
+                                gap: '5px'
                             }}>
                                 <p style={{
                                     justifySelf: 'left',
@@ -589,13 +590,3 @@ function App() {
 }
 
 export default App
-
-
-
-
-
-
-
-
-
-
