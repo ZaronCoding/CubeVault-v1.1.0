@@ -17,13 +17,21 @@ function App() {
     const [page, setPage] = useState('home')
     const [algSet, setAlgSet] = useState('PLL')
     const [event, setEvent] = useState('333')
-    const [currentSession, setCurrentSession] = useState('My Times')
+    const [currentSession, setCurrentSession] = useState(() => {
+        const saved = JSON.parse(localStorage.getItem('sessions'))
+        if (saved) {
+            return saved[0]
+        } else {
+            return 'My Times'
+        }
+    })
     const [time, setTime] = useState(() => {
         const saved = localStorage.getItem(currentSession)
         if (saved) {
             return JSON.parse(saved)
+        } else {
+            return []
         }
-        return []
     })
     const [pb, setPb] = useState(() => {
         const savedTimes = localStorage.getItem(currentSession)
