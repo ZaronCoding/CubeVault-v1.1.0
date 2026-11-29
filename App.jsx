@@ -358,6 +358,7 @@ function App() {
                                 justifySelf: 'center'
                             }}>
                                 <p style={{
+                                    justifySelf: 'left',
                                     width: '20px',
                                     height: '20px',
                                     alignSelf: 'center',
@@ -370,6 +371,7 @@ function App() {
                                     margin: 0
                                 }} onClick={handleAddSession}>+</p>
                                 <p style={{
+                                    justifySelf: 'right',
                                     width: '20px',
                                     height: '20px',
                                     alignSelf: 'center',
