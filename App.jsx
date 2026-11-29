@@ -34,6 +34,7 @@ function App() {
     })
     const [showPopup, setShowPopup] = useState(false)
     const [showDelPopup, setShowDelPopup] = useState(false)
+    const [showDelSessionPopup, setShowDelSessionPopup] = useState(false)
     const [addSession, setAddSession] = useState('')
     const [sessions, setSessions] = useState(() => {
         const savedSessions = localStorage.getItem('sessions')
@@ -186,6 +187,11 @@ function App() {
     function handleDelLast() {
         setTime(previousTimes => previousTimes.slice(0, -1))
     }
+
+    function handleDelSession() {
+        setTime([])
+        localStorage.removeItem(currentSession)
+    }
     
     lockScreen()
     return (
@@ -329,19 +335,35 @@ function App() {
                                 value={addSession}
                                 onChange={(e) => setAddSession(e.target.value)}
                             />
-                            <p style={{
-                                width: '50px',
-                                height: '20px',
-                                alignSelf: 'center',
-                                justifySelf: 'center',
-                                backgroundColor: '#00FF00',
-                                border: 'solid 2px #00CC00',
-                                borderRadius: '5px',
-                                textAlign: 'center',
-                                boxShadow: '0 0 10px #00CC00',
-                                margin: 0
-                            }} onClick={handleAddSession}
-                            >Add</p>
+                            <div style{{
+                                display: 'grid',
+                                gridTemplateColumns: '1fr 1fr'
+                            }}>
+                                <p style={{
+                                    width: '20px',
+                                    height: '20px',
+                                    alignSelf: 'center',
+                                    justifySelf: 'center',
+                                    backgroundColor: '#00FF00',
+                                    border: 'solid 2px #00CC00',
+                                    borderRadius: '5px',
+                                    textAlign: 'center',
+                                    boxShadow: '0 0 10px #00CC00',
+                                    margin: 0
+                                }} onClick={handleAddSession}>+</p>
+                                <p style={{
+                                    width: '20px',
+                                    height: '20px',
+                                    alignSelf: 'center',
+                                    justifySelf: 'center',
+                                    backgroundColor: '#FF0000',
+                                    border: 'solid 2px #CC0000',
+                                    borderRadius: '5px',
+                                    textAlign: 'center',
+                                    boxShadow: '0 0 10px #CC0000',
+                                    margin: 0
+                                }} onClick={() => setShowDelSessionPopup(true)}>×</p>
+                            </div>
                             <p style={{
                                 width: '50px',
                                 height: '20px',
@@ -388,6 +410,12 @@ function App() {
                                 handleDelLast()
                                 setShowDelPopup(false)
                             }} onCancel={() => setShowDelPopup(false)} />
+                        )}
+                        {showDelSessionPopup && (
+                            <Popup title='Delete current Session?' message='Are you sure you want to delete the current session? This cannot be undone!' onConfirm={() => {
+                                handleDelSession()
+                                setShowDelSessionPopup(false)
+                            }} onCancel={() => setShowDelSessionPopup(false)} />
                         )}
                         <div style={{
                             display: 'grid',
