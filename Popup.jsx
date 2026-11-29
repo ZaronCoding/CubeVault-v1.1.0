@@ -26,7 +26,8 @@ function Popup({ title, message, onConfirm, onCancel }) {
           borderRadius: '15px',
           boxShadow: '0 0 30px #556666',
           boxSizing: 'border-box',
-          border: 'solid 3px #000101'
+          border: 'solid 3px #000101',
+          width: '90dvw'
         }}
       >
         <h2 id="popup-title">{title}</h2>
