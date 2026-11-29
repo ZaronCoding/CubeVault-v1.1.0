@@ -63,7 +63,7 @@ function App() {
     }
 
     useEffect(() => {
-        localStorage.setItem(sessions)
+        localStorage.setItem('sessions', JSON.stringify(sessions))
     }, [sessions])
   
     useEffect(() => {
@@ -195,7 +195,7 @@ function App() {
     function handleDelSession() {
         setTime([])
         localStorage.removeItem(currentSession)
-        setSessions(prev => prev.pop(currentSession))
+        
     }
     
     lockScreen()
