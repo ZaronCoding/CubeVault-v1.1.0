@@ -29,8 +29,15 @@ function Metronome({onExit}) {
   }
 
   const start = (bpm) => {
+    stop()
+  
+    const parsedBpm = Number(bpm)
+    if (!Number.isFinite(parsedBpm) || parsedBpm < 30 || parsedBpm > 300) {
+      return
+    }
+  
     setIsRunning(true)
-    const ms = 60000 / bpm
+    const ms = 60000 / parsedBpm
     playTick()
     intervalRef.current = setInterval(playTick, ms)
   }
