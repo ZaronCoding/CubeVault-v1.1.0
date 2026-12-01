@@ -79,6 +79,22 @@ function Metronome({onExit}) {
         }} onClick={stop}>Stop</p>
         <div></div>
       </div>
+      <div>
+        <input
+          style={{
+            height: '17px',
+            width: '60px',
+            alignSelf: 'center',
+            justifySelf: 'center',
+            textAlign: 'left'
+          }}
+          className='dropdown'
+          type='text'
+          required
+          value={bpm}
+          onChange={(e) => setBpm(number(e.target.value))}
+        />
+      </div>
     </div>
   )
 }
