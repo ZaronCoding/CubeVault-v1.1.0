@@ -4,6 +4,7 @@ function Metronome({onExit}) {
   const audioCtx = useRef(null)
   const [isRunning, setIsRunning] = useState(false)
   const intervalRef = useRef(null)
+  const [bpm, setBpm] = useState(60)
 
   const playTick = () => {
     if (!audioCtx.current) {
@@ -40,15 +41,18 @@ function Metronome({onExit}) {
   }
 
   return (
-    <div style={{}}>
+    <div style={{
+      
+    }}>
       <p onClick={() => {
         stop()
         onExit()
       }} style={{ textAlign: 'left' }}>←exit</p>
       <div style={{
         display: 'grid',
-        gridTemplateColumns: '1fr 1fr'
+        gridTemplateColumns: '1fr 1fr 1fr 1fr'
       }}>
+        <div></div>
         <p style={{
           width: '50px',
           height: '20px',
@@ -60,7 +64,7 @@ function Metronome({onExit}) {
           textAlign: 'center',
           boxShadow: '0 0 10px #00CC00',
           margin: 0
-        }} onClick={() => start(60)}>Start 60 BPM</p>
+        }} onClick={() => start(bpm)}>Start</p>
         <p style={{
           width: '50px',
           height: '20px',
@@ -73,6 +77,7 @@ function Metronome({onExit}) {
           boxShadow: '0 0 10px #CC0000',
           margin: 0
         }} onClick={stop}>Stop</p>
+        <div></div>
       </div>
     </div>
   )
