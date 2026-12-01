@@ -9,6 +9,7 @@ import AlgCard from './AlgCard'
 import HomePage from './HomePage'
 import Progression from './Progression'
 import Tutorials from './Tutorials'
+import Metronome from './LookaheadTrainer'
 import './App.css'
 
 function App() {
@@ -586,11 +587,17 @@ function App() {
             {page === 'progression' && (
                 <div style={{ display: 'grid', gridTemplateRows: 'auto' }}>
                     <Progression />
+                    <p onClick={() => setPage('lookahead')} style={{ textAlign: 'center', fontSize: '5px' }}>.</p>
                 </div>
             )}
             {page === 'tutorials' && (
                 <div style={{ display: 'grid', gridTemplateRows: 'auto' }}>
                     <Tutorials />
+                </div>
+            )}
+            {page === 'lookahead' && (
+                <div>
+                    <Metronome />
                 </div>
             )}
         </div>
