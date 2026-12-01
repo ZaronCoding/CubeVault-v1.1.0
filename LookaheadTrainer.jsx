@@ -50,10 +50,28 @@ function Metronome({onExit}) {
         gridTemplateColumns: '1fr 1fr'
       }}>
         <p style={{
-          
+          width: '50px',
+          height: '20px',
+          alignSelf: 'center',
+          justifySelf: 'center',
+          backgroundColor: '#00FF00',
+          border: 'solid 2px #00CC00',
+          borderRadius: '5px',
+          textAlign: 'center',
+          boxShadow: '0 0 10px #00CC00',
+          margin: 0
         }} onClick={() => start(60)}>Start 60 BPM</p>
         <p style={{
-          
+          width: '50px',
+          height: '20px',
+          alignSelf: 'center',
+          justifySelf: 'center',
+          backgroundColor: '#FF0000',
+          border: 'solid 2px #CC0000',
+          borderRadius: '5px',
+          textAlign: 'center',
+          boxShadow: '0 0 10px #CC0000',
+          margin: 0
         }} onClick={stop}>Stop</p>
       </div>
     </div>
