@@ -92,7 +92,7 @@ function Metronome({onExit}) {
           type='text'
           required
           value={bpm}
-          onChange={(e) => setBpm(number(e.target.value))}
+          onChange={(e) => setBpm(Number(e.target.value))}
         />
       </div>
     </div>
