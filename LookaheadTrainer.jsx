@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 
-function Metronome() {
+function Metronome({onExit}) {
   const audioCtx = useRef(null)
   const [isRunning, setIsRunning] = useState(false)
   const intervalRef = useRef(null)
@@ -41,6 +41,7 @@ function Metronome() {
 
   return (
     <div style={{}}>
+      <p onClick={onExit} style={{ textAlign: 'left' }}>←exit</p>
       <p style={{ textAlign: 'center' }} onClick={() => start(60)}>Start 60 BPM</p>
       <p style={{ textAlign: 'center' }} onClick={stop}>Stop</p>
     </div>
