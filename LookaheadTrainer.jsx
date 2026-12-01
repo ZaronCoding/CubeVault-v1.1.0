@@ -1,0 +1,50 @@
+import { useRef, useState } from 'react'
+
+function Metronome() {
+  const audioCtx = useRef(null)
+  const [isRunning, setIsRunning] = useState(false)
+  const intervalRef = useRef(null)
+
+  const playTick = () => {
+    if (!audioCtx.current) {
+      audioCtx.current = new (window.AudioContext || window.webkitAudioContext)()
+    }
+
+    const ctx = audioCtx.current
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+
+    osc.frequency.value = 2000
+    osc.type = 'sine'
+    gain.gain.value = 0.2
+
+    osc.start()
+    
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.02)
+    osc.stop(ctx.currentTime + 0.02)
+  }
+
+  const start = (bpm) => {
+    setIsRunning(true)
+    const ms = 60000 / bpm
+    playTick()
+    intervalRef.current = setInterval(playTick, ms)
+  }
+
+  const stop = () => {
+    setIsRunning(false)
+    clearInterval(intervalRef.current)
+  }
+
+  return (
+    <div style={{}}>
+      <p style={{ textAlign: 'center' }} onClick={() => start(60)}>Start 60 BPM</p>
+      <p style={{ textAlign: 'center' }} onClick={stop}>Stop</p>
+    </div>
+  )
+}
+
+export default Metronome
