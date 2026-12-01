@@ -42,11 +42,20 @@ function Metronome({onExit}) {
   return (
     <div style={{}}>
       <p onClick={() => {
-          stop()
-          onExit()
+        stop()
+        onExit()
       }} style={{ textAlign: 'left' }}>←exit</p>
-      <p style={{ textAlign: 'center' }} onClick={() => start(60)}>Start 60 BPM</p>
-      <p style={{ textAlign: 'center' }} onClick={stop}>Stop</p>
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: '1fr 1fr'
+      }}>
+        <p style={{
+          
+        }} onClick={() => start(60)}>Start 60 BPM</p>
+        <p style={{
+          
+        }} onClick={stop}>Stop</p>
+      </div>
     </div>
   )
 }
