@@ -102,29 +102,31 @@ function Metronome({ onExit, scramble, onNextScramble }) {
       </div>
       <div style={{
         display: 'grid',
-        gridTemplateRows: 'auto auto auto',
+        gridTemplateRows: 'auto auto',
         justifySelf: 'center',
         justifyContent: 'center'
       }}>
-        <input
-          className='dropdown'
-          style={{
-            height: '17px',
-            width: '60px',
-            alignSelf: 'center',
-            justifySelf: 'center',
-            textAlign: 'left',
-            margin: '10px'
-          }}
-          type='text'
-          required
-          value={bpm}
-          onChange={(e) => setBpm(Number(e.target.value))}
-        />
-        <p style={{
-          textAlign: 'center',
-          textShadow: '0 0 20px #666666'
-        }}>Turn once every beat to train reducing pauses and looking ahead.</p>
+        <div>
+           <input
+            className='dropdown'
+            style={{
+              height: '17px',
+              width: '60px',
+              alignSelf: 'center',
+              justifySelf: 'center',
+              textAlign: 'left',
+              margin: '10px'
+            }}
+            type='text'
+            required
+            value={bpm}
+            onChange={(e) => setBpm(Number(e.target.value))}
+          />
+          <p style={{
+            textAlign: 'center',
+            textShadow: '0 0 20px #666666'
+          }}>Turn once every beat to train reducing pauses and looking ahead.</p>
+        </div>
         <div style={{
           backgroundColor: '#111111',
           boxShadow: '0 0 20px #666666',
