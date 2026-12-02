@@ -30,14 +30,14 @@ function Metronome({onExit}) {
 
     const dot = document.getElementById('dot')
     dot.classList.add('on')
-    setTimeout(() => dot.classList.remove('on'), 120)
+    setTimeout(() => dot.classList.remove('on'), 200)
   }
 
   const start = (bpm) => {
     stop()
   
     const parsedBpm = Number(bpm)
-    if (!Number.isFinite(parsedBpm)) {
+    if (!Number.isFinite(parsedBpm) || parsedBpm < 30 || parsedBpm > 600) {
       return 60
     }
   
