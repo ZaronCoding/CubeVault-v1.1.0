@@ -175,14 +175,13 @@ function Metronome({ onExit, scramble, onNextScramble }) {
         gridTemplateRows: 'auto auto auto',
         textAlign: 'center',
         alignItems: 'center',
-        justifyContent: 'center',
-        height: '35dvh'
+        justifyContent: 'center'
       }}>
         <p style={{
           textAlign: 'center',
           textShadow: '0 0 20px #666666',
           maxWidth: '200px',
-          height: '8dvh'
+          maxHeight: '8dvh'
         }}>{scramble}</p>
         <p style={{
           height: '20px',
