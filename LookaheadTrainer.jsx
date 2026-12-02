@@ -27,6 +27,10 @@ function Metronome({onExit}) {
     
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.02)
     osc.stop(ctx.currentTime + 0.02)
+
+    const dot = document.getElementById('dot')
+    dot.classList.add('on')
+    setTimeout(() => dot.classList.remove('on'), 120)
   }
 
   const start = (bpm) => {
