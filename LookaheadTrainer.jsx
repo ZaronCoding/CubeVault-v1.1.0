@@ -63,12 +63,12 @@ function Metronome({ onExit, scramble, onNextScramble }) {
       <div style={{
         backgroundColor: '#111111',
         boxShadow: '0 0 20px #666666',
-        height: '10dvh'
+        height: '7dvh'
       }}>
         <p onClick={() => {
           stop()
           onExit()
-        }} style={{ textAlign: 'left' }}>{"<"}</p>
+        }} style={{ textAlign: 'left', alignSelf: 'center' }}>{"<"}</p>
       </div>
       <div style={{
         minHeight: 0,
@@ -114,14 +114,14 @@ function Metronome({ onExit, scramble, onNextScramble }) {
           justifyContent: 'center'
         }}>
           <div>
-             <input
+            <input
               className='dropdown'
               style={{
                 height: '17px',
                 width: '60px',
                 alignSelf: 'center',
                 justifySelf: 'center',
-                textAlign: 'left',
+                textAlign: 'center',
                 margin: '10px'
               }}
               type='text'
