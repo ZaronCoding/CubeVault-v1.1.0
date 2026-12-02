@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import './App.css'
 import 'cubing/twisty'
 
-function Metronome({ onExit, scramble }) {
+function Metronome({ onExit, scramble, onNextScramble }) {
   const audioCtx = useRef(null)
   const [isRunning, setIsRunning] = useState(false)
   const intervalRef = useRef(null)
@@ -118,6 +118,21 @@ function Metronome({ onExit, scramble }) {
           textAlign: 'center',
           textShadow: '0 0 20px #666666'
         }}>Turn once every beat to train reducing pauses and looking ahead.</p>
+        <p style={{
+          textAlign: 'center',
+          textShadow: '0 0 20px #666666'
+        }}>{scramble}</p>
+        <p style={{
+          height: '20px',
+          alignSelf: 'center',
+          justifySelf: 'center',
+          backgroundColor: '#0000FF',
+          border: 'solid 2px #0000CC',
+          borderRadius: '5px',
+          textAlign: 'center',
+          boxShadow: '0 0 10px #0000CC',
+          margin: 0
+        }}>Next Scramble</p>
       </div>
     </div>
   )
