@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
 import './App.css'
+import 'cubing/twisty'
 
-function Metronome({onExit}) {
+function Metronome({ onExit, scramble }) {
   const audioCtx = useRef(null)
   const [isRunning, setIsRunning] = useState(false)
   const intervalRef = useRef(null)
@@ -93,6 +94,8 @@ function Metronome({onExit}) {
         <div></div>
       </div>
       <div style={{
+        display: 'grid',
+        gridTemplateRows: 'auto auto auto auto',
         justifySelf: 'center',
         justifyContent: 'center'
       }}>
