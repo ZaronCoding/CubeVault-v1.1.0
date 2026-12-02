@@ -144,7 +144,7 @@ function App() {
         const onlyTimes = newTimes.map(obj => obj.time)
         setTime(newTimes)
         findPb(onlyTimes)
-        preloadScramble()
+        preloadScramble(event)
     }
     
     function handleAddSession() {
@@ -173,15 +173,15 @@ function App() {
         return formatTime(meanInMs)
     }
   
-    async function genScramble() {
-        const r = await fetch(`/api/scramble?event=${event}`)
+    async function genScramble(puzzleId) {
+        const r = await fetch(`/api/scramble?event=${puzzleId}`)
         const data = await r.json()
         return data.scramble || "FEHLER: " + data.error
     }
   
-    async function preloadScramble() {
+    async function preloadScramble(puzzleId) {
         setScramble(nextScrambleRef.current)
-        nextScrambleRef.current = await genScramble()
+        nextScrambleRef.current = await genScramble(puzzleId)
     }
 
     function getPuzzle() {
@@ -229,7 +229,7 @@ function App() {
             fontFamily: 'arial',
             height: '100dvh'
         }} translate='no' className='notranslate'>
-            {page !== 'home' && (
+            {(page !== 'home' || page !== 'lookahead') && (
                 <div style={{
                     display: 'grid',
                     gridTemplateColumns: '1fr 1fr 1fr 1fr 1fr',
@@ -418,7 +418,7 @@ function App() {
                                 boxShadow: '0 0 10px #0000CC',
                                 margin: 0,
                                 fontSize: '11px'
-                            }} onClick={preloadScramble}>Next Scr.</p>
+                            }} onClick={() => preloadScramble(event)}>Next Scr.</p>
                             <p style={{
                                 width: '50px',
                                 height: '20px',
@@ -597,7 +597,7 @@ function App() {
             )}
             {page === 'lookahead' && (
                 <div>
-                    <Metronome onExit={() => setPage('progression')} scramble={scramble} onNextScramble={preloadScramble} />
+                    <Metronome onExit={() => setPage('progression')} scramble={scramble} onNextScramble={() => preloadScramble('333')} />
                 </div>
             )}
         </div>
