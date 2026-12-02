@@ -57,10 +57,16 @@ function Metronome({ onExit, scramble, onNextScramble }) {
     <div style={{
       
     }}>
-      <p onClick={() => {
-        stop()
-        onExit()
-      }} style={{ textAlign: 'left' }}>←exit</p>
+      <div style={{
+        backgroundColor: '#111111',
+        boxShadow: '0 0 20px #666666',
+        height: '5dvh'
+      }}>
+        <p onClick={() => {
+          stop()
+          onExit()
+        }} style={{ textAlign: 'left' }}>"<"</p>
+      </div>
       <div id='dot'></div>
       <div style={{
         display: 'grid',
@@ -95,7 +101,7 @@ function Metronome({ onExit, scramble, onNextScramble }) {
       </div>
       <div style={{
         display: 'grid',
-        gridTemplateRows: 'auto auto auto auto',
+        gridTemplateRows: 'auto auto auto',
         justifySelf: 'center',
         justifyContent: 'center'
       }}>
@@ -118,22 +124,33 @@ function Metronome({ onExit, scramble, onNextScramble }) {
           textAlign: 'center',
           textShadow: '0 0 20px #666666'
         }}>Turn once every beat to train reducing pauses and looking ahead.</p>
-        <p style={{
-          textAlign: 'center',
-          textShadow: '0 0 20px #666666'
-        }}>{scramble}</p>
-        <p style={{
-          height: '20px',
-          alignSelf: 'center',
-          justifySelf: 'center',
-          backgroundColor: '#0000FF',
-          border: 'solid 2px #0000CC',
-          borderRadius: '5px',
-          textAlign: 'center',
-          boxShadow: '0 0 10px #0000CC',
-          margin: 0
-        }} onClick={onNextScramble}>Next Scramble</p>
-        <twisty-player style={{ width: '30dvw', height: '17dvh', margin: 0 }} experimental-setup-alg={scramble} control-panel='none' puzzle='3x3x3' background='#111111' visualization='3D'></twisty-player>
+        <div style={{
+          backgroundColor: '#111111',
+          boxShadow: '0 0 20px #666666',
+          display: 'grid',
+          gridTemplateRows: 'auto auto auto',
+          alignText: 'center',
+          alignItems: 'center',
+          justifyContent: 'center',
+          height: '30dvh'
+        }}>
+          <p style={{
+            textAlign: 'center',
+            textShadow: '0 0 20px #666666',
+            maxWidth: '200px'
+          }}>{scramble}</p>
+          <p style={{
+            height: '20px',
+            alignSelf: 'center',
+            justifySelf: 'center',
+            backgroundColor: '#0000FF',
+            border: 'solid 2px #0000CC',
+            borderRadius: '5px',
+            textAlign: 'center',
+            boxShadow: '0 0 10px #0000CC',
+            margin: 0
+          }} onClick={onNextScramble}>Next Scramble</p>
+          <twisty-player style={{ width: '30dvw', height: '17dvh', margin: 0 }} experimental-setup-alg={scramble} control-panel='none' puzzle='3x3x3' background='#111111' visualization='3D'></twisty-player>
       </div>
     </div>
   )
