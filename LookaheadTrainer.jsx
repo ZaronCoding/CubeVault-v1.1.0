@@ -133,7 +133,7 @@ function Metronome({ onExit, scramble, onNextScramble }) {
           textAlign: 'center',
           alignItems: 'center',
           justifyContent: 'center',
-          height: '30dvh'
+          height: '40dvh'
         }}>
           <p style={{
             textAlign: 'center',
