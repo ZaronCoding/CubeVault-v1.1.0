@@ -79,9 +79,9 @@ function App() {
     useEffect(() => {
         async function aLittleAsyncFunction() {
             setScramble('Loading...')
-            nextScrambleRef.current = await genScramble()
+            nextScrambleRef.current = await genScramble(event)
             setScramble(nextScrambleRef.current)
-            nextScrambleRef.current = await genScramble()
+            nextScrambleRef.current = await genScramble(event)
         }
         aLittleAsyncFunction()
     }, [event])
