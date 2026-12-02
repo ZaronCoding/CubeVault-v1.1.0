@@ -141,19 +141,7 @@ function Metronome({ onExit, scramble, onNextScramble }) {
           }}>
             <input
               className='dropdown'
-              style={{
-                height: '30px',
-                width: '80px',
-                textAlign: 'center',
-                margin: '10px auto',
-                display: 'block',
-                backgroundColor: '#222222',
-                color: '#ffffff',
-                border: 'solid 1px #444444',
-                borderRadius: '8px',
-                fontSize: '16px',
-                outline: 'none'
-              }}
+              style={{ textAlign: 'center' }}
               type='text'
               required
               value={bpm}
