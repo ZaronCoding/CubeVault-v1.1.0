@@ -63,7 +63,7 @@ function Metronome({ onExit, scramble, onNextScramble }) {
       <div style={{
         backgroundColor: '#111111',
         boxShadow: '0 0 20px #666666',
-        height: '5dvh'
+        height: '10dvh'
       }}>
         <p onClick={() => {
           stop()
