@@ -64,7 +64,8 @@ function Metronome({ onExit, scramble, onNextScramble }) {
         backgroundColor: '#111111',
         boxShadow: '0 0 20px #666666',
         height: '7dvh',
-        display: 'flex',
+        display: 'grid',
+        gridTemplateColumns: 'auto 1fr',
         alignItems: 'center',
         paddingLeft: '12px'
       }}>
@@ -87,6 +88,10 @@ function Metronome({ onExit, scramble, onNextScramble }) {
           userSelect: 'none',
           touchAction: 'manipulation'
         }}>{"<"}</p>
+        <h3 style={{
+          fontSize: '30px',
+          textShadow: '0 0 20px #666666'
+        }}>Lookahead Trainer</h3>
       </div>
       <div style={{
         minHeight: 0,
