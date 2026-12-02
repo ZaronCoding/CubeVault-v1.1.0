@@ -89,9 +89,10 @@ function Metronome({ onExit, scramble, onNextScramble }) {
           touchAction: 'manipulation'
         }}>{"<"}</p>
         <h3 style={{
-          fontSize: '30px',
+          fontSize: '28px',
           textShadow: '0 0 20px #666666',
-          textAlign: 'center'
+          textAlign: 'center',
+          margin: 0
         }}>Lookahead Trainer</h3>
       </div>
       <div style={{
