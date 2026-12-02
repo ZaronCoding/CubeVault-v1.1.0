@@ -55,7 +55,8 @@ function Metronome({ onExit, scramble, onNextScramble }) {
 
   return (
     <div style={{
-      
+      display: 'grid',
+      gridTemplateRows: 'auto 1fr auto'
     }}>
       <div style={{
         backgroundColor: '#111111',
