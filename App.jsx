@@ -18,6 +18,7 @@ function App() {
     const [page, setPage] = useState('home')
     const [algSet, setAlgSet] = useState('PLL')
     const [event, setEvent] = useState('333')
+    const [metronomeEvent, setMetronomeEvent] = useState('333')
     const [currentSession, setCurrentSession] = useState(() => {
         const saved = JSON.parse(localStorage.getItem('sessions'))
         if (saved) {
@@ -229,7 +230,7 @@ function App() {
             fontFamily: 'arial',
             height: '100dvh'
         }} translate='no' className='notranslate'>
-            {(page !== 'home' || page !== 'lookahead') && (
+            {(page !== 'home' && page !== 'lookahead') && (
                 <div style={{
                     display: 'grid',
                     gridTemplateColumns: '1fr 1fr 1fr 1fr 1fr',
@@ -597,7 +598,7 @@ function App() {
             )}
             {page === 'lookahead' && (
                 <div>
-                    <Metronome onExit={() => setPage('progression')} scramble={scramble} onNextScramble={() => preloadScramble('333')} />
+                    <Metronome onExit={() => setPage('progression')} scramble={scramble} onNextScramble={() => preloadScramble(metronomeEvent)} />
                 </div>
             )}
         </div>
