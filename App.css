@@ -134,3 +134,19 @@ body {
     max-width: 100px;
     padding: 2px;
 }
+
+#dot {
+    width: 80px;
+    height: 80px;
+    background: grey;
+    box-shadow: 0 0 20px grey;
+    border-radius: 50%;
+    margin: 20px auto;
+    transition: transform 0.2s ease-in-out, background 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+#dot.on {
+    background: lime;
+    transform: scale(1.2);
+    box-shadow: 0 0 20px lime;
+}
