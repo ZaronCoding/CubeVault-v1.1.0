@@ -30,7 +30,7 @@ function Metronome({onExit}) {
 
     const dot = document.getElementById('dot')
     dot.classList.add('on')
-    setTimeout(() => dot.classList.remove('on'), 200)
+    setTimeout(() => dot.classList.remove('on'), 120)
   }
 
   const start = (bpm) => {
