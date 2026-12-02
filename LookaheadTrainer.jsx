@@ -111,6 +111,7 @@ function Metronome({onExit}) {
           value={bpm}
           onChange={(e) => setBpm(Number(e.target.value))}
         />
+        <p>hello</p>
       </div>
     </div>
   )
