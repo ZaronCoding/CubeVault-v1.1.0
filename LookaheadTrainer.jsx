@@ -37,7 +37,7 @@ function Metronome({onExit}) {
     stop()
   
     const parsedBpm = Number(bpm)
-    if (!Number.isFinite(parsedBpm) || parsedBpm < 30 || parsedBpm > 600) {
+    if (!Number.isFinite(parsedBpm) || parsedBpm < 30 || parsedBpm > 230) {
       return 60
     }
   
