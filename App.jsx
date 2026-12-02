@@ -597,7 +597,7 @@ function App() {
             )}
             {page === 'lookahead' && (
                 <div>
-                    <Metronome onExit={() => setPage('progression')} />
+                    <Metronome onExit={() => setPage('progression')} scramble={scramble} onNextScramble={preloadScramble} />
                 </div>
             )}
         </div>
