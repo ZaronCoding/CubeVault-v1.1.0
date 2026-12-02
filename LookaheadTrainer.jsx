@@ -114,7 +114,7 @@ function Metronome({onExit}) {
         <p style={{
           textAlign: 'center',
           textShadow: '0 0 20px #666666'
-        }}></p>
+        }}>Turn once every beat to train reducing pauses and looking ahead.</p>
       </div>
     </div>
   )
