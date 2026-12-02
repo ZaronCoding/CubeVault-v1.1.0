@@ -92,8 +92,12 @@ function Metronome({onExit}) {
         }} onClick={stop}>Stop</p>
         <div></div>
       </div>
-      <div>
+      <div style={{
+        justifySelf: 'center',
+        justifyContent: 'center'
+      }}>
         <input
+          className='dropdown'
           style={{
             height: '17px',
             width: '60px',
@@ -101,7 +105,6 @@ function Metronome({onExit}) {
             justifySelf: 'center',
             textAlign: 'left'
           }}
-          className='dropdown'
           type='text'
           required
           value={bpm}
