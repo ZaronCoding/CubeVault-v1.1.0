@@ -103,7 +103,8 @@ function Metronome({onExit}) {
             width: '60px',
             alignSelf: 'center',
             justifySelf: 'center',
-            textAlign: 'left'
+            textAlign: 'left',
+            margin: '10px'
           }}
           type='text'
           required
