@@ -144,8 +144,6 @@ function Metronome({ onExit, scramble, onNextScramble }) {
               style={{
                 height: '17px',
                 width: '60px',
-                alignSelf: 'center',
-                justifySelf: 'center',
                 textAlign: 'center',
                 margin: '10px'
               }}
