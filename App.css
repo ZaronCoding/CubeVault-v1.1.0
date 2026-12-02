@@ -138,15 +138,17 @@ body {
 #dot {
     width: 80px;
     height: 80px;
-    background: grey;
-    box-shadow: 0 0 20px grey;
+    background: #777788;
+    box-shadow: 0 0 20px #BBBBCC;
+    border: solid 2px #555566;
     border-radius: 50%;
     margin: 20px auto;
-    transition: transform 0.2s ease-in-out, background 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    transition: transform 0.2s ease-in-out, background 0.2s ease-in-out, box-shadow 0.2s ease-in-out, border 0.2s ease-in-out;
 }
 
 #dot.on {
-    background: lime;
+    background: #00AA00;
     transform: scale(1.2);
-    box-shadow: 0 0 20px lime;
+    box-shadow: 0 0 20px #008800;
+    border: solid 2px #008800;
 }
