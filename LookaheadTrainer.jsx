@@ -65,7 +65,7 @@ function Metronome({ onExit, scramble, onNextScramble }) {
         <p onClick={() => {
           stop()
           onExit()
-        }} style={{ textAlign: 'left' }}>"<"</p>
+        }} style={{ textAlign: 'left' }}>{"<"}</p>
       </div>
       <div id='dot'></div>
       <div style={{
