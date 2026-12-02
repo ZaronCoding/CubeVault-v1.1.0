@@ -98,7 +98,8 @@ function Metronome({ onExit, scramble, onNextScramble }) {
       <div style={{
         minHeight: 0,
         display: 'grid',
-        alignContent: 'center'
+        alignContent: 'center',
+        gap: '10px'
       }}>
         <div id='dot'></div>
         <div style={{
