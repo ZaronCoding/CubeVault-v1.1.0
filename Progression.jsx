@@ -2,7 +2,7 @@ import ProgressionLevel from './ProgressionLevel'
 import { useState, useEffect } from 'react'
 import Popup from './Popup'
 
-function Progression() {
+function Progression({ onLookaheadClick }) {
     const [progress, setProgress] = useState(() => {
         const saved = localStorage.getItem('progression')
         if (saved) {
@@ -46,7 +46,7 @@ function Progression() {
             <ProgressionLevel title='Full PLL' subtitle='Learn 21 Algorithms' number={4} isCompleted={getIsCompleted(4)} isUnlocked={getIsUnlocked(4)} onCircleClick={() => handleCircleClick(4)} />
             <ProgressionLevel title='Advanced Intuitive F2L' subtitle='Get more efficient in F2L' number={5} isCompleted={getIsCompleted(5)} isUnlocked={getIsUnlocked(5)} onCircleClick={() => handleCircleClick(5)} />
             <ProgressionLevel title='Full OLL' subtitle='The last 57 Algs you have to learn' number={6} isCompleted={getIsCompleted(6)} isUnlocked={getIsUnlocked(6)} onCircleClick={() => handleCircleClick(6)} />
-            <ProgressionLevel title='Reduce Pauses' subtitle='Learn to look ahead' number={7} isCompleted={getIsCompleted(7)} isUnlocked={getIsUnlocked(7)} onCircleClick={() => handleCircleClick(7)} />
+            <ProgressionLevel onCardClick={onLookaheadClick} title='Reduce Pauses' subtitle='Learn to look ahead' number={7} isCompleted={getIsCompleted(7)} isUnlocked={getIsUnlocked(7)} onCircleClick={() => handleCircleClick(7)} />
             {showPopup && (
                 <Popup title='Congrats!' message='You completed the entire Progression!' onConfirm={() => setShowPopup(false)} onCancel={() => setShowPopup(false)} />
             )}
