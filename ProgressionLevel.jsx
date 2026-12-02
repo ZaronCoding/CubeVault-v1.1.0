@@ -1,7 +1,7 @@
 import ProgressionCard from './ProgressionCard'
 import ProgressionCircle from './ProgressionCircle'
 
-function ProgressionLevel({ isCompleted, isUnlocked, onCircleClick, title, subtitle, number }) {
+function ProgressionLevel({ isCompleted, isUnlocked, onCircleClick, title, subtitle, number, onCardClick }) {
     return (
         <div style={{
             display: 'grid',
@@ -10,7 +10,7 @@ function ProgressionLevel({ isCompleted, isUnlocked, onCircleClick, title, subti
             padding: '5px'
         }}>
             <ProgressionCircle onClicking={onCircleClick} isCompleted={isCompleted} isUnlocked={isUnlocked} />
-            <ProgressionCard isCompleted={isCompleted} title={title} subTitle={subtitle} />
+            <ProgressionCard onClick={onCardClick} isCompleted={isCompleted} title={title} subTitle={subtitle} />
         </div>
     )
 }
