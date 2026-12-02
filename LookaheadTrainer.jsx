@@ -63,110 +63,24 @@ function Metronome({ onExit, scramble, onNextScramble }) {
       <div style={{
         backgroundColor: '#111111',
         boxShadow: '0 0 20px #666666',
-        height: '7dvh'
+        height: '7dvh',
+        display: 'flex',
+        alignItems: 'center',
+        paddingLeft: '12px'
       }}>
         <p onClick={() => {
           stop()
           onExit()
-        }} style={{ textAlign: 'left', alignSelf: 'center' }}>{"<"}</p>
-      </div>
-      <div style={{
-        minHeight: 0,
-        display: 'grid',
-        alignContent: 'center'
-      }}>
-        <div id='dot'></div>
-        <div style={{
+        }} style={{
+          margin: 0,
+          width: '32px',
+          height: '32px',
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr 1fr 1fr'
-        }}>
-          <div></div>
-          <p style={{
-            width: '50px',
-            height: '20px',
-            alignSelf: 'center',
-            justifySelf: 'center',
-            backgroundColor: '#00FF00',
-            border: 'solid 2px #00CC00',
-            borderRadius: '5px',
-            textAlign: 'center',
-            boxShadow: '0 0 10px #00CC00',
-            margin: 0
-          }} onClick={() => start(bpm)}>Start</p>
-          <p style={{
-            width: '50px',
-            height: '20px',
-            alignSelf: 'center',
-            justifySelf: 'center',
-            backgroundColor: '#FF0000',
-            border: 'solid 2px #CC0000',
-            borderRadius: '5px',
-            textAlign: 'center',
-            boxShadow: '0 0 10px #CC0000',
-            margin: 0
-          }} onClick={stop}>Stop</p>
-          <div></div>
-        </div>
-        <div style={{
-          display: 'grid',
-          gridTemplateRows: 'auto auto',
-          justifySelf: 'center',
-          justifyContent: 'center'
-        }}>
-          <div>
-            <input
-              className='dropdown'
-              style={{
-                height: '17px',
-                width: '60px',
-                alignSelf: 'center',
-                justifySelf: 'center',
-                textAlign: 'center',
-                margin: '10px'
-              }}
-              type='text'
-              required
-              value={bpm}
-              onChange={(e) => setBpm(Number(e.target.value))}
-            />
-            <p style={{
-              textAlign: 'center',
-              textShadow: '0 0 20px #666666'
-            }}>Turn once every beat to train reducing pauses and looking ahead.</p>
-          </div>
-        </div>
-      </div>
-      <div style={{
-        backgroundColor: '#111111',
-        boxShadow: '0 0 20px #666666',
-        display: 'grid',
-        gridTemplateRows: 'auto auto auto',
-        textAlign: 'center',
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: '40dvh'
-      }}>
-        <p style={{
-          textAlign: 'center',
-          textShadow: '0 0 20px #666666',
-          maxWidth: '200px',
-          height: '10dvh'
-        }}>{scramble}</p>
-        <p style={{
-          height: '20px',
-          alignSelf: 'center',
-          justifySelf: 'center',
-          backgroundColor: '#0000FF',
-          border: 'solid 2px #0000CC',
-          borderRadius: '5px',
-          textAlign: 'center',
-          boxShadow: '0 0 10px #0000CC',
-          margin: 0
-        }} onClick={onNextScramble}>Next Scramble</p>
-        <twisty-player style={{ width: '30dvw', height: '13dvh', margin: 0, justifySelf: 'center' }} experimental-setup-alg={scramble} control-panel='none' puzzle='3x3x3' background='#111111' visualization='3D'></twisty-player>
-      </div>
-    </div>
-  )
-}
-
-export default Metronome
+          placeItems: 'center',
+          backgroundColor: '#222222',
+          border: 'solid 1px #444444',
+          borderRadius: '50%',
+          boxShadow: '0 0 10px #000000',
+          fontSize: '18px',
+          fontWeight: 'bold',
+          color: '#ffffff',
