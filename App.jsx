@@ -587,8 +587,7 @@ function App() {
             )}
             {page === 'progression' && (
                 <div style={{ display: 'grid', gridTemplateRows: 'auto' }}>
-                    <Progression />
-                    <p onClick={() => setPage('lookahead')} style={{ textAlign: 'center', fontSize: '5px' }}>.</p>
+                    <Progression onLookaheadClick={() => setPage('lookahead')} />
                 </div>
             )}
             {page === 'tutorials' && (
