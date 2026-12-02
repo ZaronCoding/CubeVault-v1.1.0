@@ -56,7 +56,9 @@ function Metronome({ onExit, scramble, onNextScramble }) {
   return (
     <div style={{
       display: 'grid',
-      gridTemplateRows: 'auto 1fr auto'
+      gridTemplateRows: 'auto 1fr auto',
+      height: '100dvh',
+      minHeight: '100dvh'
     }}>
       <div style={{
         backgroundColor: '#111111',
@@ -68,7 +70,11 @@ function Metronome({ onExit, scramble, onNextScramble }) {
           onExit()
         }} style={{ textAlign: 'left' }}>{"<"}</p>
       </div>
-      <div>
+      <div style={{
+        minHeight: 0,
+        display: 'grid',
+        alignContent: 'center'
+      }}>
         <div id='dot'></div>
         <div style={{
           display: 'grid',
