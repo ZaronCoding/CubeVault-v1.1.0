@@ -90,7 +90,8 @@ function Metronome({ onExit, scramble, onNextScramble }) {
         }}>{"<"}</p>
         <h3 style={{
           fontSize: '30px',
-          textShadow: '0 0 20px #666666'
+          textShadow: '0 0 20px #666666',
+          textAlign: 'center'
         }}>Lookahead Trainer</h3>
       </div>
       <div style={{
@@ -180,7 +181,7 @@ function Metronome({ onExit, scramble, onNextScramble }) {
           textAlign: 'center',
           textShadow: '0 0 20px #666666',
           maxWidth: '200px',
-          height: '10dvh'
+          height: '8dvh'
         }}>{scramble}</p>
         <p style={{
           height: '20px',
