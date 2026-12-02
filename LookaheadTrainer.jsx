@@ -149,7 +149,8 @@ function Metronome({ onExit, scramble, onNextScramble }) {
         <p style={{
           textAlign: 'center',
           textShadow: '0 0 20px #666666',
-          maxWidth: '200px'
+          maxWidth: '200px',
+          height: '10dvh'
         }}>{scramble}</p>
         <p style={{
           height: '20px',
@@ -162,7 +163,7 @@ function Metronome({ onExit, scramble, onNextScramble }) {
           boxShadow: '0 0 10px #0000CC',
           margin: 0
         }} onClick={onNextScramble}>Next Scramble</p>
-        <twisty-player style={{ width: '30dvw', height: '17dvh', margin: 0, justifySelf: 'center' }} experimental-setup-alg={scramble} control-panel='none' puzzle='3x3x3' background='#111111' visualization='3D'></twisty-player>
+        <twisty-player style={{ width: '30dvw', height: '13dvh', margin: 0, justifySelf: 'center' }} experimental-setup-alg={scramble} control-panel='none' puzzle='3x3x3' background='#111111' visualization='3D'></twisty-player>
       </div>
     </div>
   )
