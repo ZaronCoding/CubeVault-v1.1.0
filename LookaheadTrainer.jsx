@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import './App.css'
 
 function Metronome({onExit}) {
   const audioCtx = useRef(null)
@@ -55,6 +56,7 @@ function Metronome({onExit}) {
         stop()
         onExit()
       }} style={{ textAlign: 'left' }}>←exit</p>
+      <div id='dot'></div>
       <div style={{
         display: 'grid',
         gridTemplateColumns: '1fr 1fr 1fr 1fr'
