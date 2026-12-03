@@ -1,6 +1,6 @@
 
 
-function ProgressionCard({ isCompleted, title, subTitle }) {
+function ProgressionCard({ isCompleted, title, subTitle, onClicking }) {
     return (
         <div style={{
             display: 'grid',
@@ -12,7 +12,7 @@ function ProgressionCard({ isCompleted, title, subTitle }) {
             borderRadius: '10px',
             textAlign: 'left',
             padding: '7px'
-        }}>
+        }} onClick={onClicking}>
             <h3 style={{ margin: 0 }}>{title}</h3>
             <p style={{ margin: 0 }}>{subTitle}</p>
         </div>
