@@ -453,7 +453,7 @@ function App() {
                             gridTemplateRows: 'auto 1fr'
                         }}>
                             <PBs pb={pb} />
-                            <twisty-player style={{ width: '30dvw', height: '17dvh', margin: 0 }} experimental-setup-alg={scramble} control-panel='none' puzzle={'40x40x40'} background='#111111' visualization='3D'></twisty-player>
+                            <twisty-player style={{ width: '30dvw', height: '17dvh', margin: 0 }} experimental-setup-alg={scramble} control-panel='none' puzzle={getPuzzle()} background='#111111' visualization='3D'></twisty-player>
                         </div>
                     </div>
                 </div>
