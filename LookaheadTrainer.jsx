@@ -182,7 +182,7 @@ function Metronome({ onExit, scramble, onNextScramble }) {
           textAlign: 'center',
           textShadow: '0 0 20px #666666',
           maxWidth: '200px',
-          maxHeight: '8dvh'
+          height: '7dvh'
         }}>{scramble}</p>
         <p style={{
           height: '20px',
