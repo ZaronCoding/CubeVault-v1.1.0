@@ -10,7 +10,7 @@ function ProgressionLevel({ isCompleted, isUnlocked, onCircleClick, title, subti
             padding: '5px'
         }}>
             <ProgressionCircle onClicking={onCircleClick} isCompleted={isCompleted} isUnlocked={isUnlocked} />
-            <ProgressionCard onClick={onCardClick} isCompleted={isCompleted} title={title} subTitle={subtitle} />
+            <ProgressionCard onClicking={onCardClick} isCompleted={isCompleted} title={title} subTitle={subtitle} />
         </div>
     )
 }
