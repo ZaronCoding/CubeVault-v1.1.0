@@ -13,7 +13,7 @@ import Metronome from './LookaheadTrainer'
 import './App.css'
 
 function App() {
-    const version = 'v1.3.0-beta' 
+    const version = 'v1.3.0' 
     const [scramble, setScramble] = useState('Loading...')
     const [page, setPage] = useState('home')
     const [algSet, setAlgSet] = useState('PLL')
