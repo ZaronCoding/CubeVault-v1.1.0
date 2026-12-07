@@ -11,6 +11,7 @@ function TutorialCard({ title, id }) {
             padding: '5px',
             boxSizing: 'border-box',
             margin: '5px',
+            width: '95dvw',
             height: '210px'
         }}>
             <h2 style={{
