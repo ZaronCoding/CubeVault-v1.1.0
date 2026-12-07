@@ -60,7 +60,16 @@ function AlgCard({ alg, name, algSet }) {
                 justifySelf: 'center',
                 boxShadow: glowColor
             }} alg={alg} experimental-setup-alg={setup} background='none' control-panel='none' hint-facelets='none' visualization={visualization} experimental-stickering={stickering} puzzle={event}></twisty-player>
-            <h3>{name}</h3>
+            <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'auto auto'
+            }}>
+                <h3>{name}</h3>
+                <input style={{
+                    height: '20px',
+                    width: '20px'
+                }} type='checkbox' />
+            </div>
             <p style={{ marginBottom: '5px', fontSize: '14px' }}>{alg}</p>
         </div>
     )
