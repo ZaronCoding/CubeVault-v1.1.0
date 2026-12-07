@@ -6,7 +6,6 @@ function Tutorials() {
             display: 'flex',
             backgroundColor: 'black',
             textShadow: '0 0 20px yellow',
-            alignItems: 'center',
             justifyContent: 'center',
             textAlign: 'center',
             margin: 0,
