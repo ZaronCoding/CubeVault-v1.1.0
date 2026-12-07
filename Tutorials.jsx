@@ -23,7 +23,7 @@ function Tutorials() {
             <p style={{ margin: 0 }}>- Advanced Intuitive F2L</p>
             <p style={{ margin: 0 }}>- Full OLL</p>
             <p style={{ margin: 0 }}>- Lookahead</p>
-            <iframe src="https://amzn.eu/d/00ukRqaT"></iframe>
+            <iframe src="https://youtu.be/7lsLVVujIvg?si=FLPyrfSUg1-Qrq70"></iframe>
         </div>
     )
 }
