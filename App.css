@@ -30,7 +30,6 @@ body {
     min-height: 0;
 }
 
-/* The main page switcher is the only direct child with five paragraph items. */
 #root > div > div:first-child:has(> p:nth-child(5)) {
     flex: 0 0 auto;
     display: grid;
@@ -49,7 +48,6 @@ body {
     overflow-wrap: anywhere;
 }
 
-/* The active page takes the remaining height; its own lists can scroll. */
 #root > div > div:not(:first-child),
 #root > div > div:first-child:not(:has(> p:nth-child(5))) {
     flex: 1 1 0;
@@ -58,7 +56,6 @@ body {
     overflow: hidden;
 }
 
-/* Algorithm tabs and their list share the available page height. */
 #root > div > div:nth-child(2) > div:has(> div[style*="overflow-y"]) {
     display: grid !important;
     grid-template-rows: auto minmax(0, 1fr) !important;
@@ -72,7 +69,6 @@ body {
     overflow-y: auto;
 }
 
-/* Home content and its cards scroll within the page instead of overflowing it. */
 .home-page {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
@@ -101,7 +97,6 @@ body {
     overflow-y: auto;
 }
 
-/* Give Tutorials a constrained scroll viewport and prevent cards from shrinking to fit it. */
 #root > div > div:has(> .tutorials-scroll) {
     display: grid !important;
     grid-template-rows: minmax(0, 1fr) !important;
