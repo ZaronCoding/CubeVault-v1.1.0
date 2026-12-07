@@ -2,7 +2,7 @@ import TutorialCard from './TutorialCard'
 
 function Tutorials() {
     return (
-        <div className='page-scroll' style={{
+        <div className='page-scroll tutorials-scroll' style={{
             display: 'flex',
             backgroundColor: 'black',
             textShadow: '0 0 20px yellow',
