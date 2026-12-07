@@ -1,11 +1,10 @@
-import Youtube from 'react-youtube-embed'
+import TutorialCard from './TutorialCard'
 
 function Tutorials() {
     return (
         <div className='page-scroll' style={{
             display: 'flex',
             backgroundColor: 'black',
-            color: 'yellow',
             textShadow: '0 0 20px yellow',
             alignItems: 'center',
             justifyContent: 'center',
@@ -14,18 +13,16 @@ function Tutorials() {
             flexDirection: 'column',
             gap: '3px'
         }}>
-            <h1>Tutorials are planned for v1.5.0!</h1>
-            <p style={{ margin: 0 }}>- Cube Notation</p>
-            <p style={{ margin: 0 }}>- Beginners Method</p>
-            <p style={{ margin: 0 }}>- Tips for Beginners Method</p>
-            <p style={{ margin: 0 }}>- Beginner CFOP: Cross + F2L</p>
-            <p style={{ margin: 0 }}>- Beginner CFOP: Last Layer</p>
-            <p style={{ margin: 0 }}>- Cross Tips</p>
-            <p style={{ margin: 0 }}>- Full PLL</p>
-            <p style={{ margin: 0 }}>- Advanced Intuitive F2L</p>
-            <p style={{ margin: 0 }}>- Full OLL</p>
-            <p style={{ margin: 0 }}>- Lookahead</p>
-            <Youtube id="7lsLVVujIvg" />
+            <TutorialCard title='Cube Notation' id='NpEaa2P7qZI' />
+            <TutorialCard title="Beginner's Method" id='NpEaa2P7qZI' />
+            <TutorialCard title="Tips for Beginner's Method" id='NpEaa2P7qZI' />
+            <TutorialCard title='Beginner CFOP: Cross + F2L' id='NpEaa2P7qZI' />
+            <TutorialCard title='Beginner CFOP: Last Layer' id='NpEaa2P7qZI' />
+            <TutorialCard title='Cross Tips' id='NpEaa2P7qZI' />
+            <TutorialCard title='Full PLL' id='NpEaa2P7qZI' />
+            <TutorialCard title='Advanced Intuitive F2L' id='NpEaa2P7qZI' />
+            <TutorialCard title='Full OLL' id='NpEaa2P7qZI' />
+            <TutorialCard title='Lookahead' id='NpEaa2P7qZI' />
         </div>
     )
 }
