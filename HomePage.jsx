@@ -1,5 +1,5 @@
 import HomeCard from './HomeCard'
-/*if this is here, it's not working properly*/
+
 function HomePage({ onTimerClick, onAlgsClick, onProgressionClick, onTutorialsClick, version }) {
     return (
         <div className='home-page' style={{
