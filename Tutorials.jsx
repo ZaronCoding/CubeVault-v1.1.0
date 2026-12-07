@@ -10,7 +10,7 @@ function Tutorials() {
             alignItems: 'center',
             justifyContent: 'center',
             textAlign: 'center',
-            margin: 0,
+            margin: 10,
             flexDirection: 'column',
             gap: '3px'
         }}>
@@ -25,7 +25,7 @@ function Tutorials() {
             <p style={{ margin: 0 }}>- Advanced Intuitive F2L</p>
             <p style={{ margin: 0 }}>- Full OLL</p>
             <p style={{ margin: 0 }}>- Lookahead</p>
-            <Youtube style={{ margin: '10px' }} id="7lsLVVujIvg" />
+            <Youtube id="7lsLVVujIvg" />
         </div>
     )
 }
