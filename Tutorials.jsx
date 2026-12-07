@@ -12,8 +12,7 @@ function Tutorials() {
             textAlign: 'center',
             margin: 0,
             flexDirection: 'column',
-            gap: '3px',
-            padding: '10px'
+            gap: '3px'
         }}>
             <h1>Tutorials are planned for v1.5.0!</h1>
             <p style={{ margin: 0 }}>- Cube Notation</p>
