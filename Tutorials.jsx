@@ -25,7 +25,7 @@ function Tutorials() {
             <p style={{ margin: 0 }}>- Advanced Intuitive F2L</p>
             <p style={{ margin: 0 }}>- Full OLL</p>
             <p style={{ margin: 0 }}>- Lookahead</p>
-            <Youtube id="7lsLVVujIvg" />
+            <Youtube style={{ margin: '10px' }} id="7lsLVVujIvg" />
         </div>
     )
 }
