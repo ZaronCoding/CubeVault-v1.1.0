@@ -54,7 +54,7 @@ function HomePage({ onTimerClick, onAlgsClick, onProgressionClick, onTutorialsCl
                     display: 'grid',
                     gridTemplateColumns: '1fr 1fr'
                 }}>
-                    <HomeCard onCardClick={onProgressionClick} title='Progression 📈' message='A clear path you can take to become faster, instead of not knowing what to do next.' color='#0124FF' />
+                    <HomeCard onCardClick={onProgressionClick} title='Progression 📈' message='A clear path you can take to become faster, instead of not knowing what to do next. It includes a lookahead trainer.' color='#0124FF' />
                     <HomeCard onCardClick={onTutorialsClick} title='Tutorials 🎥' message='Self-made videos that teach everything that is really important to become fast at Cubing.' color='yellow' />
                 </div>
                 <div style={{
