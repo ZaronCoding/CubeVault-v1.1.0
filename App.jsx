@@ -13,7 +13,9 @@ import Metronome from './LookaheadTrainer'
 import './App.css'
 
 function App() {
-    const version = 'v1.3.1' 
+    const version = 'v1.3.1'
+    const [siifoppCount, setSiifoppCount] = useState(0)
+    const [showSiifopp, setShowSiifopp] = useState(false)
     const [scramble, setScramble] = useState('Loading...')
     const [page, setPage] = useState('home')
     const [algSet, setAlgSet] = useState('PLL')
@@ -280,7 +282,13 @@ function App() {
                         boxShadow: '0 0 30px #666666',
                         height: '15dvh'
                 }}>
-                        <Logo />
+                        <Logo onLogoClick={() => {
+                            setSiifoppCount(prev => prev + 1)
+                            if (siifoppCount === 10) {
+                                setSiifoppCount(0)
+                                setShowSiifopp(true)
+                            }
+                        }} />
                         <select className='dropdown' onChange={(e) => setEvent(e.target.value)} value={event}>
                             <option value='222'>2x2x2</option>
                             <option value='333'>3x3x3</option>
@@ -452,6 +460,23 @@ function App() {
                                 handleDelSession()
                                 setShowDelSessionPopup(false)
                             }} onCancel={() => setShowDelSessionPopup(false)} />
+                        )}
+                        {showSiifopp && (
+                            <div style={{
+                                opacity: 0.6,
+                                height: '100dvh',
+                                width: '100dvw',
+                                display: 'flex'
+                            }}>
+                                <h1 style={{
+                                    color: 'red',
+                                    textShadow: '0 0 15px red',
+                                    fontWeight: 'bold',
+                                    textAlign: 'center',
+                                    alignSelf: 'center',
+                                    justifySelf: 'center'
+                                }} onClick={() => setShowSiifopp(false)}>SIIFOPP!!!</h1>
+                            </div>
                         )}
                         <div style={{
                             display: 'grid',
