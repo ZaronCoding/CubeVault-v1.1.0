@@ -463,10 +463,13 @@ function App() {
                         )}
                         {showSiifopp && (
                             <div style={{
-                                opacity: 0.6,
+                                backgroundColor: 'rgba(0,0,0,0.6)',
                                 height: '100dvh',
                                 width: '100dvw',
-                                display: 'flex'
+                                display: 'grid',
+                                position: 'fixed',
+                                top: 0,
+                                left: 0
                             }}>
                                 <h1 style={{
                                     color: 'red',
