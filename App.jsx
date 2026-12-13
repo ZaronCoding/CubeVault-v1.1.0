@@ -463,7 +463,7 @@ function App() {
                         )}
                         {showSiifopp && (
                             <div style={{
-                                backgroundColor: 'rgba(0,0,0,0.6)',
+                                backgroundColor: 'rgba(0,0,0,0.3)',
                                 height: '100dvh',
                                 width: '100dvw',
                                 display: 'grid',
@@ -473,6 +473,7 @@ function App() {
                             }}>
                                 <h1 style={{
                                     color: 'red',
+                                    fontSize: '60px',
                                     textShadow: '0 0 15px red',
                                     fontWeight: 'bold',
                                     textAlign: 'center',
