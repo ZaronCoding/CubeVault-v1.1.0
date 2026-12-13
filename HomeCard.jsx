@@ -6,6 +6,7 @@ function HomeCard({ onCardClick, title, message, color }) {
     
     return (
         <div style={{
+            touchAction: 'manipulate',
             background: '#111111',
             border: border,
             borderRadius: '15px',
