@@ -285,7 +285,7 @@ function App() {
                         <Logo onLogoClick={() => {
                             setSiifoppCount(prev => prev + 1)
                             if (siifoppCount === 10) {
-                                setSiifoppCount(0)
+                                setSiifoppCount(1)
                                 setShowSiifopp(true)
                             }
                         }} />
@@ -463,7 +463,7 @@ function App() {
                         )}
                         {showSiifopp && (
                             <div style={{
-                                backgroundColor: 'rgba(0,0,0,0.3)',
+                                backgroundColor: 'rgba(0,0,0,0.1)',
                                 height: '100dvh',
                                 width: '100dvw',
                                 display: 'grid',
