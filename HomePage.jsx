@@ -1,6 +1,19 @@
+import { useEffect } from 'react'
 import HomeCard from './HomeCard'
 
+let deferredPrompt = null
+
 function HomePage({ onTimerClick, onAlgsClick, onProgressionClick, onTutorialsClick, version }) {
+    useEffect(() => {
+        const handler = (e) => {
+        e.preventDefault()
+        deferredPrompt = e
+        document.getElementById('install-button').style.display = 'block'
+        }
+        window.addEventListener('beforeinstallprompt', handler)
+        return () => window.removeEventListener('beforeinstallprompt', handler)
+    }, [])
+    
     return (
         <div className='home-page' style={{
             backgroundColor: 'black'
@@ -66,6 +79,13 @@ function HomePage({ onTimerClick, onAlgsClick, onProgressionClick, onTutorialsCl
                     <HomeCard title='About the Creator' message='I am a 14-year-old Speedcuber from Germany, that achieved sub 20 in less than 9 months and has a PB Single of 12.402s. I put all my knowledge into this Website to make it possible for other Speedcubers to do the same. Good luck and have fun!' color='orange' />
                     <HomeCard title='Special Thanks' message={"Co-Founder & Creative Director:\nVideo Editing, Investor, Promotion & Design Ideas\n\nBeta Tester:\nBeta Testing, Bug Finding"} color='#DD01DD' />
                 </div>
+                <p style={{
+                    display: 'none'
+                }} id='install-button' onClick={() => {
+                    if (deferredPrompt) {
+                        deferredPrompt.prompt()
+                    }
+                }}>Add CubeVault to Home Screen</p>
             </div>
         </div>
     )
