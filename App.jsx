@@ -245,11 +245,11 @@ function App() {
                     paddingLeft: '5px',
                     paddingRight: '5px'
                 }}>
-                    <p style={{ textShadow: '0 0 10px #00FFFF, 0 0 20px #00FFFF, 0 0 30px #00FFFF' }} onClick={() => setPage('home')}>Home</p>
-                    <p style={{ textShadow: '0 0 10px #01FF24, 0 0 20px #01FF24, 0 0 30px #01FF24' }} onClick={() => setPage('timer')}>Timer</p>
-                    <p style={{ textShadow: '0 0 10px #FF0101, 0 0 20px #FF0101, 0 0 30px #FF0101' }} onClick={() => setPage('algorithms')}>Algs</p>
-                    <p style={{ textShadow: '0 0 10px #0124FF, 0 0 20px #0124FF, 0 0 30px #0124FF' }} onClick={() => setPage('progression')}>Progression</p>
-                    <p style={{ textShadow: '0 0 10px yellow, 0 0 20px yellow, 0 0 30px yellow' }} onClick={() => setPage('tutorials')}>Tutorials</p>
+                    <p style={{ touchAction: 'manipulate', textShadow: '0 0 10px #00FFFF, 0 0 20px #00FFFF, 0 0 30px #00FFFF' }} onClick={() => setPage('home')}>Home</p>
+                    <p style={{ touchAction: 'manipulate', textShadow: '0 0 10px #01FF24, 0 0 20px #01FF24, 0 0 30px #01FF24' }} onClick={() => setPage('timer')}>Timer</p>
+                    <p style={{ touchAction: 'manipulate', textShadow: '0 0 10px #FF0101, 0 0 20px #FF0101, 0 0 30px #FF0101' }} onClick={() => setPage('algorithms')}>Algs</p>
+                    <p style={{ touchAction: 'manipulate', textShadow: '0 0 10px #0124FF, 0 0 20px #0124FF, 0 0 30px #0124FF' }} onClick={() => setPage('progression')}>Progression</p>
+                    <p style={{ touchAction: 'manipulate', textShadow: '0 0 10px yellow, 0 0 20px yellow, 0 0 30px yellow' }} onClick={() => setPage('tutorials')}>Tutorials</p>
                 </div>
             )}
             {page === 'home' && (
@@ -369,6 +369,7 @@ function App() {
                                 gap: '5px'
                             }}>
                                 <p style={{
+                                    touchAction: 'manipulate',
                                     justifySelf: 'left',
                                     width: '20px',
                                     height: '20px',
@@ -382,6 +383,7 @@ function App() {
                                     margin: 0
                                 }} onClick={handleAddSession}>+</p>
                                 <p style={{
+                                    touchAction: 'manipulate',
                                     justifySelf: 'right',
                                     width: '20px',
                                     height: '20px',
@@ -396,6 +398,7 @@ function App() {
                                 }} onClick={() => setShowDelSessionPopup(true)}>×</p>
                             </div>
                             <p style={{
+                                touchAction: 'manipulate',
                                 width: '50px',
                                 height: '20px',
                                 alignSelf: 'center',
@@ -408,6 +411,7 @@ function App() {
                                 margin: 0
                             }} onClick={() => setShowPopup(true)}>Reset</p>
                             <p style={{
+                                touchAction: 'manipulate',
                                 width: '50px',
                                 height: '20px',
                                 alignSelf: 'center',
@@ -421,6 +425,7 @@ function App() {
                                 fontSize: '11px'
                             }} onClick={() => preloadScramble(event)}>Next Scr.</p>
                             <p style={{
+                                touchAction: 'manipulate',
                                 width: '50px',
                                 height: '20px',
                                 alignSelf: 'center',
@@ -475,9 +480,9 @@ function App() {
                         paddingRight: '5px',
                         boxShadow: '0 0 30px #666666'
                     }}>
-                        <p style={{ color: 'yellow', fontWeight: 'bold' }} onClick={() => setAlgSet('OLL')}>OLL</p>
-                        <p style={{ color: 'orange', fontWeight: 'bold' }} onClick={() => setAlgSet('PLL')}>PLL</p>
-                        <p style={{ color: 'green', fontWeight: 'bold' }} onClick={() => setAlgSet('PBL')}>PBL</p>
+                        <p style={{ touchAction: 'manipulate', color: 'yellow', fontWeight: 'bold' }} onClick={() => setAlgSet('OLL')}>OLL</p>
+                        <p style={{ touchAction: 'manipulate', color: 'orange', fontWeight: 'bold' }} onClick={() => setAlgSet('PLL')}>PLL</p>
+                        <p style={{ touchAction: 'manipulate', color: 'green', fontWeight: 'bold' }} onClick={() => setAlgSet('PBL')}>PBL</p>
                     </div>
                     {algSet === 'OLL' && (
                         <div style={{
