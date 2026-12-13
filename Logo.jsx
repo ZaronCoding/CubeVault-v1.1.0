@@ -1,8 +1,9 @@
 
 
-function Logo() {
+function Logo({onLogoClick}) {
     return (
         <h1 style={{
+            touchAction: 'manipulate',
             backgroundColor: 'black',
             color: '#00FFFF',
             fontWeight: 'bold',
@@ -12,7 +13,7 @@ function Logo() {
             padding: '5px 10px',
             boxShadow: '0 0 20px #556666',
             marginLeft: '5px'
-        }}>CubeVault</h1>
+        }} onClick={onLogoClick}>CubeVault</h1>
     )
 }
 
