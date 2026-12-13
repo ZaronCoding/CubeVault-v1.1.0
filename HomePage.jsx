@@ -81,7 +81,7 @@ function HomePage({ onTimerClick, onAlgsClick, onProgressionClick, onTutorialsCl
                 </div>
             </div>
             <p style={{
-                display: 'none'
+                
             }} id='install-button' onClick={() => {
                 if (deferredPrompt) {
                     deferredPrompt.prompt()
