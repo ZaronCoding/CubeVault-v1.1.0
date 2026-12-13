@@ -14,7 +14,7 @@ import './App.css'
 
 function App() {
     const version = 'v1.3.1'
-    const [siifoppCount, setSiifoppCount] = useState(0)
+    const [siifoppCount, setSiifoppCount] = useState(1)
     const [showSiifopp, setShowSiifopp] = useState(false)
     const [scramble, setScramble] = useState('Loading...')
     const [page, setPage] = useState('home')
