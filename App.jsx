@@ -73,6 +73,11 @@ function App() {
     }
 
     useEffect(() => {
+        lockScreen()
+        return () => unlockScreen()
+    }, [])
+    
+    useEffect(() => {
         localStorage.setItem('sessions', JSON.stringify(sessions))
     }, [sessions])
   
@@ -102,10 +107,6 @@ function App() {
         findPb(newTimes.map(obj => obj.time))
         isLoadingRef.current = false
     }, [currentSession])
-    
-    useEffect(() =>{
-        localStorage.setItem('sessions', JSON.stringify(sessions))
-    }, [sessions])
     
     function formatTime(rawTime) {
         let formatted = ''
@@ -219,7 +220,6 @@ function App() {
         }
     }
     
-    lockScreen()
     return (
         <div style={{
             display: 'grid',
