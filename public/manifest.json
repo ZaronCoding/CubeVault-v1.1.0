@@ -4,7 +4,7 @@
   "description": "All your Algs. One Vault.",
   "display": "standalone",
   "background_color": "#000000",
-  "theme_color": "#00ffff",
+  "theme_color": "#000000",
   "start_url": "/",
   "icons": [
     {
