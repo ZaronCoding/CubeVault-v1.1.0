@@ -13,7 +13,7 @@ import Metronome from './LookaheadTrainer'
 import './App.css'
 
 function App() {
-    const version = 'v1.3.1'
+    const version = 'v1.3.2'
     const [siifoppCount, setSiifoppCount] = useState(1)
     const [showSiifopp, setShowSiifopp] = useState(false)
     const [scramble, setScramble] = useState('Loading...')
