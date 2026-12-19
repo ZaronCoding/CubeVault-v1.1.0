@@ -86,12 +86,16 @@ function App() {
     useEffect(() => {
         async function aLittleAsyncFunction() {
             setScramble('Loading...')
-            nextScrambleRef.current = await genScramble(event)
+            nextScrambleRef.current = await genScramble()
             setScramble(nextScrambleRef.current)
-            nextScrambleRef.current = await genScramble(event)
+            nextScrambleRef.current = await genScramble()
         }
         aLittleAsyncFunction()
     }, [event])
+
+    useEffect(() => {
+        setEvent('333')
+    }, [page])
   
     useEffect(() => {
         if (isLoadingRef.current) {
@@ -148,7 +152,7 @@ function App() {
         const onlyTimes = newTimes.map(obj => obj.time)
         setTime(newTimes)
         findPb(onlyTimes)
-        preloadScramble(event)
+        preloadScramble()
     }
     
     function handleAddSession() {
@@ -177,15 +181,15 @@ function App() {
         return formatTime(meanInMs)
     }
   
-    async function genScramble(puzzleId) {
-        const r = await fetch(`/api/scramble?event=${puzzleId}`)
+    async function genScramble() {
+        const r = await fetch(`/api/scramble?event=${event}`)
         const data = await r.json()
         return data.scramble || "ERROR: " + data.error
     }
   
-    async function preloadScramble(puzzleId) {
+    async function preloadScramble() {
         setScramble(nextScrambleRef.current)
-        nextScrambleRef.current = await genScramble(puzzleId)
+        nextScrambleRef.current = await genScramble()
     }
 
     function getPuzzle() {
@@ -431,7 +435,7 @@ function App() {
                                 boxShadow: '0 0 10px #0000CC',
                                 margin: 0,
                                 fontSize: '11px'
-                            }} onClick={() => preloadScramble(event)}>Next Scr.</p>
+                            }} onClick={() => preloadScramble()}>Next Scr.</p>
                             <p style={{
                                 touchAction: 'manipulate',
                                 width: '50px',
@@ -631,7 +635,7 @@ function App() {
             )}
             {page === 'lookahead' && (
                 <div>
-                    <Metronome onExit={() => setPage('progression')} scramble={scramble} onNextScramble={() => preloadScramble(metronomeEvent)} />
+                    <Metronome onExit={() => setPage('progression')} scramble={scramble} onNextScramble={() => preloadScramble()} />
                 </div>
             )}
         </div>
