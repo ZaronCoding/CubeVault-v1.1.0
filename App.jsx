@@ -180,7 +180,7 @@ function App() {
     async function genScramble(puzzleId) {
         const r = await fetch(`/api/scramble?event=${puzzleId}`)
         const data = await r.json()
-        return data.scramble || "FEHLER: " + data.error
+        return data.scramble || "ERROR: " + data.error
     }
   
     async function preloadScramble(puzzleId) {
