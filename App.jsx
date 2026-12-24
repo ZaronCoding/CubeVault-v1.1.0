@@ -94,7 +94,9 @@ function App() {
     }, [event])
 
     useEffect(() => {
-        setEvent('333')
+        if (page === 'lookahead') {
+            setEvent('333')
+        } 
     }, [page])
   
     useEffect(() => {
