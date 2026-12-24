@@ -75,13 +75,19 @@ function App() {
     useEffect(() => {
         localStorage.setItem('sessions', JSON.stringify(sessions))
     }, [sessions])
+
+    useEffect(() => {
+        if (page === 'lookahead') {
+            setEvent('333')
+        }
+    }, [page])
   
     useEffect(() => {
         async function aLittleAsyncFunction() {
             setScramble('Loading...')
-            nextScrambleRef.current = await genScramble(event)
+            nextScrambleRef.current = await genScramble()
             setScramble(nextScrambleRef.current)
-            nextScrambleRef.current = await genScramble(event)
+            nextScrambleRef.current = await genScramble()
         }
         aLittleAsyncFunction()
     }, [event])
@@ -145,7 +151,7 @@ function App() {
         const onlyTimes = newTimes.map(obj => obj.time)
         setTime(newTimes)
         findPb(onlyTimes)
-        preloadScramble(event)
+        preloadScramble()
     }
     
     function handleAddSession() {
@@ -174,15 +180,15 @@ function App() {
         return formatTime(meanInMs)
     }
   
-    async function genScramble(puzzleId) {
-        const r = await fetch(`/api/scramble?event=${puzzleId}`)
+    async function genScramble() {
+        const r = await fetch(`/api/scramble?event=${event}`)
         const data = await r.json()
-        return data.scramble || "FEHLER: " + data.error
+        return data.scramble || "ERROR: " + data.error
     }
   
-    async function preloadScramble(puzzleId) {
+    async function preloadScramble() {
         setScramble(nextScrambleRef.current)
-        nextScrambleRef.current = await genScramble(puzzleId)
+        nextScrambleRef.current = await genScramble()
     }
 
     function getPuzzle() {
