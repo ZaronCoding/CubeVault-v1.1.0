@@ -595,7 +595,7 @@ function App() {
                             <AlgCard alg="R U' R' U' R U R D R' U' R D' R' U2' R'" name='Ra-Perm' algSet='PLL' />
                             <AlgCard alg="R' U2 R U2' R' F R U R' U' R' F' R2" name='Rb-Perm' algSet='PLL' />
                             <AlgCard alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" name='Y-Perm' algSet='PLL' />
-                            <AlgCard alg="R' U R' U' R D' R' D R3 U D' R2' U' R2 D R2'" name='V-Perm' algSet='PLL' />
+                            <AlgCard alg="R' U R' U' y R' F' R2 U' R' U R' F R F y'" name='V-Perm' algSet='PLL' />
                             <AlgCard alg="R U R' U R U R' F' R U R' U' R' F R2 U' R' U2' R U' R'" name='Na-Perm' algSet='PLL' />
                             <AlgCard alg="R' U R U' R' F' U' F R U R' F R' F' R U' R" name='Nb-Perm' algSet='PLL' />
                             <AlgCard alg="x R' U R' D2 R U' R' D2 R2 x'" name='Aa-Perm' algSet='PLL' />
