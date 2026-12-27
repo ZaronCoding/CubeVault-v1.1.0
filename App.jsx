@@ -593,7 +593,13 @@ function App() {
             )}
             {page === 'progression' && (
                 <div style={{ display: 'grid', gridTemplateRows: 'auto' }}>
-                    <Progression onLookaheadClick={() => setPage('lookahead')} />
+                    <Progression onLookaheadClick={() => setPage('lookahead')} onOllClick={() => {
+                        setPage('algorithms')
+                        setAlgSet('OLL')
+                    }} onPllClick={() => {
+                        setPage('algorithms')
+                        setAlgSet('PLL')
+                    }} />
                 </div>
             )}
             {page === 'tutorials' && (
