@@ -147,14 +147,14 @@ function App() {
         if (temporaryTimes.length >= 5) {
             averageOfFive = (temporaryTimes.slice(-5).sort((a, b) => a - b).slice(1, 4).reduce((sum, currentTime) => sum + currentTime, 0)) / 3
         }
+        let averageOfTwelve = null
         if (temporaryTimes.length >= 12) {
-            setAverageOfTwelve(formatTime((temporaryTimes.slice(-12).sort((a, b) => a - b).slice(1, 11).reduce((sum, currentTime) => sum + currentTime, 0)) / 10))
-        } else {
-            setAverageOfTwelve('-')
+            averageOfTwelve = (temporaryTimes.slice(-12).sort((a, b) => a - b).slice(1, 11).reduce((sum, currentTime) => sum + currentTime, 0)) / 10
         }
         const newObj = {
             time: newTime,
-            averageOfFive: averageOfFive
+            averageOfFive: averageOfFive,
+            averageOfTwelve: averageOfTwelve
         }
         const newTimes = [...time, newObj]
         const onlyTimes = newTimes.map(obj => obj.time)
@@ -498,7 +498,7 @@ function App() {
                             display: 'grid',
                             gridTemplateRows: 'auto 1fr'
                         }}>
-                            <PBs pb={pb} aotw={averageOfTwelve} />
+                            <PBs pb={pb} averageOfTwelve={formatTime(time.map(obj => obj.averageOfTwelve).slice(-1))} />
                             <twisty-player style={{ width: '30dvw', height: '17dvh', margin: 0 }} experimental-setup-alg={scramble} control-panel='none' puzzle={getPuzzle()} background='#111111' visualization='3D'></twisty-player>
                         </div>
                     </div>
