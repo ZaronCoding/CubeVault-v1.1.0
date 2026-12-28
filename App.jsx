@@ -14,6 +14,7 @@ import './App.css'
 
 function App() {
     const version = 'v1.3.2'
+    const [averageOfTwelve, setAverageOfTwelve] = useState(null)
     const [siifoppCount, setSiifoppCount] = useState(1)
     const [showSiifopp, setShowSiifopp] = useState(false)
     const [scramble, setScramble] = useState('Loading...')
@@ -145,6 +146,11 @@ function App() {
         let averageOfFive = null
         if (temporaryTimes.length >= 5) {
             averageOfFive = (temporaryTimes.slice(-5).sort((a, b) => a - b).slice(1, 4).reduce((sum, currentTime) => sum + currentTime, 0)) / 3
+        }
+        if (temporaryTimes.length >= 12) {
+            setAverageOfTwelve(formatTime((temporaryTimes.slice(-12).sort((a, b) => a - b).slice(1, 11).reduce((sum, currentTime) => sum + currentTime, 0)) / 10))
+        } else {
+            setAverageOfTwelve('-')
         }
         const newObj = {
             time: newTime,
@@ -492,7 +498,7 @@ function App() {
                             display: 'grid',
                             gridTemplateRows: 'auto 1fr'
                         }}>
-                            <PBs pb={pb} />
+                            <PBs pb={pb} aotw={averageOfTwelve} />
                             <twisty-player style={{ width: '30dvw', height: '17dvh', margin: 0 }} experimental-setup-alg={scramble} control-panel='none' puzzle={getPuzzle()} background='#111111' visualization='3D'></twisty-player>
                         </div>
                     </div>
