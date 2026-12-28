@@ -13,8 +13,7 @@ import Metronome from './LookaheadTrainer'
 import './App.css'
 
 function App() {
-    const version = 'v1.3.2'
-    const [averageOfTwelve, setAverageOfTwelve] = useState(null)
+    const version = 'v1.3.3'
     const [siifoppCount, setSiifoppCount] = useState(1)
     const [showSiifopp, setShowSiifopp] = useState(false)
     const [scramble, setScramble] = useState('Loading...')
@@ -498,7 +497,7 @@ function App() {
                             display: 'grid',
                             gridTemplateRows: 'auto 1fr'
                         }}>
-                            <PBs pb={pb} averageOfTwelve={formatTime(time.map(obj => obj.averageOfTwelve).slice(-1))} />
+                            <PBs pb={pb} aotw={formatTime(time.map(obj => obj.averageOfTwelve).slice(-1))} />
                             <twisty-player style={{ width: '30dvw', height: '17dvh', margin: 0 }} experimental-setup-alg={scramble} control-panel='none' puzzle={getPuzzle()} background='#111111' visualization='3D'></twisty-player>
                         </div>
                     </div>
