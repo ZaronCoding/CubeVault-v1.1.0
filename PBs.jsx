@@ -1,5 +1,3 @@
-
-
 function PBs({ pb, aotw }) {
     return (
         <div style={{
@@ -8,8 +6,8 @@ function PBs({ pb, aotw }) {
             marginRight: '5px',
             textAlign: 'center'
         }}>
-            <p>PB: {pb}</p>
-            <p>ao12: {aotw}</p>
+            <p style={{ margin: 0 }}>PB: {pb}</p>
+            <p style={{ margin: 0 }}>ao12: {aotw}</p>
         </div>
     )
 }
