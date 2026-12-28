@@ -56,7 +56,7 @@ function App() {
     const [currentAverageOfTwelve, setCurrentAverageOfTwelve] = useState(() => {
         const averageOfTwelveList = time.map(obj => obj.averageOfTwelve)
         if (time.length < 12) return '-'
-        if (time.length >= 12) return averageOfTwelveList[-1]
+        if (time.length >= 12) return formatTime(averageOfTwelveList.at(-1))
     })
     const nextScrambleRef = useRef(null)
     const isLoadingRef = useRef(false)
@@ -116,6 +116,11 @@ function App() {
         isLoadingRef.current = true
         const saved = localStorage.getItem(currentSession)
         const newTimes = saved ? JSON.parse(saved) : []
+        if (newTimes.length < 12) {
+            setCurrentAverageOfTwelve('-')
+        } else {
+            setCurrentAverageOfTwelve(formatTime(newTimes.map(obj => obj.averageOfTwelve).at(-1)))
+        }
         setTime(newTimes)
         findPb(newTimes.map(obj => obj.time))
         isLoadingRef.current = false
