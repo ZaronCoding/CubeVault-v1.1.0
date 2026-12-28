@@ -6,8 +6,8 @@ function PBs({ pb, aotw }) {
             marginRight: '5px',
             textAlign: 'center'
         }}>
-            <p style={{ margin: 0 }}>PB: {pb}</p>
-            <p style={{ margin: 0 }}>ao12: {aotw}</p>
+            <p style={{ margin: 2 }}>PB: {pb}</p>
+            <p style={{ margin: 2 }}>ao12: {aotw}</p>
         </div>
     )
 }
