@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import Timer from './Timer' 
+import Timer from './Timer'
 import Logo from './Logo'
 import Scramble from './Scramble'
 import Session from './Session'
@@ -14,7 +14,6 @@ import './App.css'
 
 function App() {
     const version = 'v1.3.3'
-    const [currentAverageOfTwelve, setCurrentAverageOfTwelve] = useState('-')
     const [siifoppCount, setSiifoppCount] = useState(1)
     const [showSiifopp, setShowSiifopp] = useState(false)
     const [scramble, setScramble] = useState('Loading...')
@@ -53,6 +52,11 @@ function App() {
         const savedSessions = localStorage.getItem('sessions')
         if (savedSessions) return JSON.parse(savedSessions)
         if (!savedSessions) return ['My Times']
+    })
+    const [currentAverageOfTwelve, setCurrentAverageOfTwelve] = useState(() => {
+        const averageOfTwelveList = time.map(obj => obj.averageOfTwelve)
+        if (time.length < 12) return '-'
+        if (time.length >= 12) return averageOfTwelveList[-1]
     })
     const nextScrambleRef = useRef(null)
     const isLoadingRef = useRef(false)
